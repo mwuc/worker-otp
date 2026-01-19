@@ -180,10 +180,9 @@
               if (code !== '------') {
                 navigator.clipboard.writeText(code).then(() => {
                   const btn = document.getElementById('copyBtn');
-                  const originalText = btn.textContent;
                   btn.textContent = 'Copied!';
                   setTimeout(() => {
-                    btn.textContent = originalText;
+                    btn.textContent = 'Copy Code';
                   }, 2000);
                 });
               }
@@ -226,9 +225,6 @@
               const expirationTime = (currentCounter + 1) * timeStep;
               const remainingTime = expirationTime - epochTime;
               
-              document.getElementById('countdown').textContent = remainingTime;
-              document.getElementById('progress').style.width = (remainingTime / timeStep * 100) + '%';
-              
               // 检查计数器是否已经变化，如果变化了就更新令牌
               if (lastCounter !== -1 && lastCounter !== currentCounter) {
                 const currentSecret = document.getElementById('secret').value.trim();
@@ -239,13 +235,9 @@
               
               // 更新lastCounter的值
               lastCounter = currentCounter;
-              if (remainingTime <= 1) {
-                // Get the latest secret value and update token
-                const currentSecret = document.getElementById('secret').value.trim();
-                if (currentSecret) {
-                  updateToken();
-                }
-              }
+              
+              document.getElementById('countdown').textContent = remainingTime;
+              document.getElementById('progress').style.width = (remainingTime / timeStep * 100) + '%';
             }
           </script>
         </body>
